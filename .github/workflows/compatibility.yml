@@ -1,0 +1,54 @@
+name: Compatibility
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'compatibility/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: node dictionary/check.mjs
+      - run: npm run check
+      - run: npm run test:sites
+      - run: npm run extension:package
+      - run: npm run test:startup
+      - if: matrix.os == 'ubuntu-latest'
+        name: Verify Linux Docker entry point
+        run: |
+          docker build -t termflash-ci .
+          docker run --detach --rm --name termflash-ci \
+            -p 127.0.0.1:5197:5197 termflash-ci
+          trap 'docker stop termflash-ci' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-connrefused \
+            http://127.0.0.1:5197/api/health
+          curl --fail --silent --show-error http://127.0.0.1:5197/ -o /dev/null
+          node --input-type=module -e '
+            import assert from "node:assert/strict";
+            const origin = "http://127.0.0.1:5197";
+            const response = await fetch(origin + "/api/extension/explain", {
+              method: "POST",
+              headers: { Origin: origin, "Content-Type": "application/json" },
+              body: JSON.stringify({ term: "Token" }),
+            });
+            assert.equal(response.status, 200);
+            assert.equal((await response.json()).items.length, 2);
+          '

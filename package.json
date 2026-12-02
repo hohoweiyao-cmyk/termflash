@@ -1,0 +1,32 @@
+{
+  "name": "term-clear",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build && node scripts/prepare-sites-build.mjs",
+    "build:pages": "vite build --mode pages",
+    "preview": "vite preview",
+    "test:sites": "node --test tests/sites-worker.test.mjs",
+    "test:startup": "node --test tests/startup.test.mjs",
+    "start": "node server/index.mjs",
+    "test": "node --test tests/domain.test.mjs tests/api.test.mjs tests/extension.test.mjs tests/english-scope.test.mjs tests/references.test.mjs tests/backup.test.mjs tests/auto-library.test.mjs tests/metrics.test.mjs tests/sense-ranking.test.mjs tests/pronunciation.test.mjs tests/product-search.test.mjs tests/extension-lifecycle.test.mjs",
+    "check": "npm test && npm run build",
+    "extension:package": "node scripts/package-extension.mjs",
+    "trial": "node scripts/trial.mjs",
+    "backup": "node scripts/backup.mjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@vitejs/plugin-react": "5.0.4",
+    "express": "^5.2.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "vite": "6.4.6",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.9"
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>词闪 TermFlash 设置</title
+  ><link rel="stylesheet" href="popup.css" />
+  <body>
+    <main>
+      <div class="brand">
+        <img src="icons/icon-48.png" alt="" width="40" height="40" />
+        <div><strong>词闪</strong><span>TermFlash</span></div>
+      </div>
+      <h1>划一下，懂了。</h1>
+      <p>在 X 或已授权的网页上选中英文词或含英文的句子，就地查看解释；纯中文静默不弹窗。</p>
+      <div class="site-scope" aria-label="划词网站">
+        <button id="site-access" class="secondary" type="button" disabled>
+          在此网站启用
+        </button>
+        <button id="all-access" class="secondary" type="button" disabled>
+          在所有普通网页启用
+        </button>
+        <small id="site-status"></small>
+      </div>
+      <form id="settings">
+        <label
+          >解释服务地址<input
+            id="server"
+            type="url"
+            required
+            placeholder="http://127.0.0.1:5197" /></label
+        ><label class="check"
+          ><input id="enabled" type="checkbox" checked />开启划词解释</label
+        ><label class="check"
+          ><input
+            id="share_context"
+            type="checkbox"
+          />显示手动附上附近正文的操作</label
+        ><small
+          >任何网页默认只发送选中内容。开启此项后，可在卡片里先预览再附上原句。
+          AI 解释仅当次返回。</small
+        ><button type="submit">保存设置</button>
+      </form>
+      <button id="sync" class="secondary">同步公开词库</button>
+      <p id="status" role="status"></p>
+      <small id="identity"></small>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
