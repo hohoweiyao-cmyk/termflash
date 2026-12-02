@@ -31,6 +31,12 @@ jobs:
       - run: npm run test:sites
       - run: npm run extension:package
       - run: npm run test:startup
+      - if: runner.os == 'Windows'
+        name: Verify packaged extension in Chromium
+        run: |
+          npm install --prefix .test-tools --no-save --no-package-lock --no-audit --no-fund playwright@1.65.2
+          node .test-tools/node_modules/playwright/cli.js install chromium --no-shell
+          node tests/chromium-extension-smoke.mjs
       - if: matrix.os == 'ubuntu-latest'
         name: Verify Linux Docker entry point
         run: |
@@ -38,7 +44,7 @@ jobs:
           docker run --detach --rm --name termflash-ci \
             -p 127.0.0.1:5197:5197 termflash-ci
           trap 'docker stop termflash-ci' EXIT
-          curl --fail --silent --show-error --retry 10 --retry-connrefused \
+          curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 1 --max-time 3 \
             http://127.0.0.1:5197/api/health
           curl --fail --silent --show-error http://127.0.0.1:5197/ -o /dev/null
           node --input-type=module -e '
