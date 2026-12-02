@@ -335,6 +335,11 @@ small {
   margin-top: 20px;
   font-size: 14px;
 }
+.hero > .product-hint {
+  margin: -11px 0 19px;
+  font-size: 14px;
+  color: var(--muted);
+}
 .product-actions a,
 .product-guide a {
   display: inline-flex;

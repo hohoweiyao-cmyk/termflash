@@ -201,6 +201,7 @@ export function TermContent({
 }
 function SearchBox({ initial = "", compact = false }) {
   const [q, setQ] = useState(initial);
+  const prompt = hosted ? "输入术语或缩写" : "输入英文词、缩写，或含英文的句子";
   useEffect(() => setQ(initial), [initial]);
   return (
     <form
@@ -213,14 +214,14 @@ function SearchBox({ initial = "", compact = false }) {
     >
       <MagnifyingGlass aria-hidden size={30} />
       <label className="sr-only" htmlFor="query">
-        输入英文词、缩写，或含英文的句子
+        {prompt}
       </label>
       <input
         id="query"
         value={q}
         onChange={(e) => setQ(e.target.value)}
         maxLength={100}
-        placeholder="输入英文词、缩写，或含英文的句子"
+        placeholder={prompt}
         autoComplete="off"
       />
       <button type="submit">查一下</button>
@@ -638,6 +639,11 @@ export default function App() {
                   <p>
                     免费查英文缩写、软件名称和技术术语。每条都能看中文解释、例子和来源。
                   </p>
+                  {hosted && data && (
+                    <p className="product-hint">
+                      已收录 {data.total} 条释义，查询在浏览器内完成。
+                    </p>
+                  )}
                 </>
               ) : (
                 <div className="section-title">
@@ -748,6 +754,13 @@ export default function App() {
                   <MagnifyingGlass size={38} />
                   <h2>{q ? "这个词暂时还没收录" : "词库正在整理中"}</h2>
                   {(() => {
+                    if (hosted)
+                      return (
+                        <p>
+                          在线版可查已收录词。
+                          <a href={product.dictionary}>建议新词或修订</a>
+                        </p>
+                      );
                     if (!q.trim() || cat)
                       return <p>试试输入英文单词、缩写或含英文的句子。</p>;
                     const eligible =
