@@ -641,7 +641,7 @@ export default function App() {
                   </p>
                   {hosted && data && (
                     <p className="product-hint">
-                      已收录 {data.total} 条释义，查询在浏览器内完成。
+                      已收录 {data.term_count} 个术语，共 {data.total} 条释义。查询在浏览器内完成。
                     </p>
                   )}
                 </>

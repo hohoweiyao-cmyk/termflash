@@ -1,5 +1,5 @@
 import seed from "../dictionary/seed.json";
-import { searchTerms } from "../shared/search.mjs";
+import { clean, searchTerms } from "../shared/search.mjs";
 
 const terms = seed.entries.map((item) => ({
   aliases: [],
@@ -10,6 +10,7 @@ const terms = seed.entries.map((item) => ({
   review_status: "reviewed",
 }));
 const categories = [...new Set(terms.map((term) => term.category))];
+const termCount = new Set(terms.map((term) => clean(term.name))).size;
 
 export function readDictionary(path, options) {
   if (path === "/search") {
@@ -19,6 +20,7 @@ export function readDictionary(path, options) {
       items: matches.slice(offset, offset + limit),
       categories,
       total: terms.length,
+      term_count: termCount,
       matched: matches.length,
       demo: false,
       ai_available: false,

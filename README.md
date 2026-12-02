@@ -12,11 +12,11 @@
 | Chrome 扩展 | 在 X 或已授权的网页上划词。常用词可离线查，支持本地词义排序与英语发音 | 桌面 Chrome。发音可用性取决于系统安装的本机英语语音 |
 | 自建服务 | 把词典、扩展接口和内容管理部署到自己电脑或服务器。可选接入 AI 解释英文及中英混排选区 | Node.js 24 或 Docker。公共 AI 默认关闭，启用时使用你自己的服务配置 |
 
-先试试 [Token](https://hohoweiyao-cmyk.github.io/termflash/#/search?q=Token)，词闪会分别给出「词元」和「访问令牌」。也可以查 API、LLM、RAG、MCP 或 Docker。首批词库共 12 条有来源的释义。
+种子词库收录 120 个术语、121 条带来源的中文释义，覆盖 AI、软件开发、网络、账号安全和 X 常见用语。可以先查 [Token](https://hohoweiyao-cmyk.github.io/termflash/#/search?q=Token) 看「词元」和「访问令牌」两种解释，也可以试试 RAG、Passkey 或 TL;DR。
 
 ## 安装 Chrome 扩展
 
-1. 从 [最新 Release](https://github.com/hohoweiyao-cmyk/termflash/releases/latest) 下载 `TermFlash-Chrome-0.5.0.zip` 并解压。
+1. 从 [最新 Release](https://github.com/hohoweiyao-cmyk/termflash/releases/latest) 下载 `TermFlash-Chrome-0.5.1.zip` 并解压。
 2. 在桌面 Chrome 打开 `chrome://extensions`，开启「开发者模式」。
 3. 选择「加载已解压的扩展程序」，选中包含 `manifest.json` 的文件夹。
 4. 刷新 X 网页，选中 Token 或 API。要在其他网站使用，可点击词闪图标，选择「在此网站启用」。

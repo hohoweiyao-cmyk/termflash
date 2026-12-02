@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "词闪 — 划词即懂",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "划一下，懂了。词闪 TermFlash 在获得授权的网页上解释英文词汇、缩写与含英文的句子，纯中文静默不打扰，支持英文发音与多义词切换。",
   "permissions": ["storage", "contextMenus", "activeTab", "scripting"],
   "host_permissions": ["http://127.0.0.1/*"],

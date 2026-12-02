@@ -11,6 +11,7 @@ try {
   const context = await chromium.launchPersistentContext(profile, {
     channel: "chromium",
     headless: true,
+    offline: true,
     args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
   });
   try {
@@ -18,7 +19,7 @@ try {
     await page.route("https://x.com/termflash-fixture", (route) =>
       route.fulfill({
         contentType: "text/html; charset=utf-8",
-        body: '<!doctype html><meta charset="utf-8"><article data-testid="tweet"><div data-testid="tweetText"><span id="english">Token</span><p id="chinese">纯中文示例</p></div></article>',
+        body: '<!doctype html><meta charset="utf-8"><article data-testid="tweet"><div data-testid="tweetText"><span id="english">Token</span><p id="chinese">纯中文示例</p><p><span id="new-word">Passkey</span></p></div></article>',
       }),
     );
     await page.goto("https://x.com/termflash-fixture");
@@ -28,7 +29,11 @@ try {
     await page.locator("#english").dblclick();
     await card.getByRole("button", { name: /词元/ }).waitFor({ timeout: 10000 });
     await card.getByRole("button", { name: /访问令牌/ }).waitFor({ timeout: 10000 });
-    console.log(`Chromium: bundled Token meanings and Chinese silence passed on ${process.platform}`);
+    await page.keyboard.press("Escape");
+    await card.waitFor({ state: "hidden" });
+    await page.locator("#new-word").dblclick();
+    await card.getByText(/通行密钥/).first().waitFor({ timeout: 10000 });
+    console.log(`Offline Chromium: Passkey, both Token meanings and Chinese silence passed on ${process.platform}`);
   } finally {
     await context.close();
   }

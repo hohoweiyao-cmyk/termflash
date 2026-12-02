@@ -7,6 +7,7 @@ const { version, entries } = JSON.parse(
 assert.match(version, /^\d+\.\d+\.\d+$/);
 assert.ok(Array.isArray(entries) && entries.length > 0);
 const slugs = new Set();
+const names = new Set();
 const senses = new Set();
 const categories = new Set([
   "AI 与技术",
@@ -37,9 +38,11 @@ for (const entry of entries) {
       `${entry.slug}: missing ${key}`,
     );
   }
-  const sense = [entry.name, entry.sense]
-    .map((value) => value.normalize("NFKC").trim().toLowerCase())
-    .join("\0");
+  const [name, meaning] = [entry.name, entry.sense].map((value) =>
+    value.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase(),
+  );
+  names.add(name);
+  const sense = [name, meaning].join("\0");
   assert.ok(!senses.has(sense), `Duplicate term and sense: ${entry.slug}`);
   senses.add(sense);
   assert.ok(
@@ -63,4 +66,6 @@ for (const entry of entries) {
     );
   }
 }
-console.log(`TermFlash seed ${version}: ${entries.length} entries checked`);
+console.log(
+  `TermFlash seed ${version}: ${names.size} unique terms, ${entries.length} meanings checked`,
+);
