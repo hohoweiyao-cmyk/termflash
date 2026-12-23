@@ -15,4 +15,4 @@ node check.mjs
 
 维护者审核来源和文字后再合并贡献，并为更新后的快照增加版本。词闪发布包固定使用已验证快照，用户运行时无需连接词库仓库。
 
-原创词条使用 [CC BY 4.0](LICENSE.md)。校验脚本使用 [MIT](LICENSE-CODE)。
+原创词条与校验脚本均使用 [MIT No Claude（MITNC-1.0）](LICENSE.md)。
