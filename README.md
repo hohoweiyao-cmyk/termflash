@@ -48,4 +48,4 @@ docker run --rm -p 127.0.0.1:5197:5197 termflash
 
 - 新词或修订请向 [独立词库](https://github.com/hohoweiyao-cmyk/termflash-dictionary) 提交 Pull Request，并附可核验来源。产品包固定使用已验收的词库快照。
 - 常规查词和当次 AI 回答不会写入词库。扩展只有在使用者主动确认时才附带选区附近的正文。详见 [隐私说明](PRIVACY.md)。
-- 软件与文档采用 [MIT](LICENSE)。内置原创词条采用 [CC BY 4.0](dictionary/LICENSE.md)。安全问题请参阅 [报告入口](SECURITY.md)。
+- 软件、文档与内置原创词条均采用 [MIT No Claude（MITNC-1.0）](LICENSE)。安全问题请参阅 [报告入口](SECURITY.md)。
