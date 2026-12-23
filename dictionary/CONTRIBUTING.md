@@ -5,4 +5,4 @@
 3. 运行 `node check.mjs`，用 GitHub Pull Request 说明本次修改和核验依据。
 4. 审核人检查准确性、出处与转载边界并填写 `verified_at`。新快照通过检查后，才进入下一次产品打包。
 
-提交词条即同意将你有权分发的贡献按 [CC BY 4.0](LICENSE.md) 授权。通用校验代码按 [MIT](LICENSE-CODE) 授权。
+提交词条即同意将你有权分发的贡献按 [MIT No Claude（MITNC-1.0）](LICENSE.md) 授权。通用校验代码同样按 MIT No Claude 授权。
